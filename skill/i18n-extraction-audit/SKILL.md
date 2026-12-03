@@ -1,6 +1,6 @@
 ---
 name: i18n-extraction-audit
-description: "Audit i18n readiness: hardcoded UI strings, concatenation, manual plurals, fixed date/currency formats, missing or mismatched translation keys. Use before sending strings to translators."
+description: "Audit i18n readiness: hardcoded UI strings, concatenation, manual plurals, fixed date/currency formats, missing or mismatched translation keys. Use when preparing an app for translation or before sending strings to translators."
 ---
 
 # i18n extraction audit (Lite)
