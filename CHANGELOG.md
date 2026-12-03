@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `i18n-audit` CLI (`scan` for rules R01-R05, `catalog` for R06-R08) with JSON and Markdown output, plus the Lite and Pro agent skill packs.
 - Initial project structure from the factory utility template.

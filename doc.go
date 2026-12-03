@@ -1,5 +1,8 @@
-// Package i18nextractionaudit is a small, dependency-free Go library: Audit i18n readiness: hardcoded UI strings, concatenation, manual plurals, fixed date/currency formats, missing or mismatched translation keys. Use before sending strings to translators
+// Package i18nextractionaudit audits source code and translation catalogs for
+// internationalization readiness.
 //
-// The public API is every exported identifier of this root package. Functions are pure: they do
-// no I/O, keep no global mutable state and report invalid input through returned errors.
+// ScanSource and Scan apply rules R01 to R05 to source files. Catalog applies
+// rules R06 to R08 to JSON translation catalogs. Run implements the i18n-audit
+// command line on top of both. Nothing is executed, no network is used and no
+// environment variable is read.
 package i18nextractionaudit

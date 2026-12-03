@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`github.com/Trysac/sk067-i18n-extraction-audit` is a small, dependency-free Go library: Audit i18n readiness: hardcoded UI strings, concatenation, manual plurals, fixed date/currency formats, missing or mismatched translation keys. Use before sending strings to translators
+`github.com/Trysac/sk067-i18n-extraction-audit` is a small, dependency-free Go library and CLI that audits i18n readiness: hardcoded UI strings, concatenated messages, manual plurals, fixed date and currency formats, and missing, mismatched or orphan translation keys. Run it before sending strings to translators.
 
 ## Shape
 
@@ -10,21 +10,20 @@
 caller code --> package i18nextractionaudit (repository root)
                     |
                     +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
+                    +-- cmd/i18n-audit (thin wrapper: reads files, prints report, sets exit code)
 ```
 
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
+- **Public API**: the exported identifiers of the root package. Unexported identifiers may change without a major version.
+- **Scan rules**: R01-R05 are applied to source files by `scan`.
+- **Catalog rules**: R06-R07 compare JSON translation catalogs per language; R08 compares catalog keys with keys used in source when `--src` is given.
+- **Errors**: invalid input returns an error. The library does not panic, print or exit.
+- **Side effects**: none in the library. File reading happens only in the `cmd/i18n-audit` wrapper.
+- **Determinism**: output order is stable, so the same input produces byte-identical output across runs.
 
 ## Quality contract
 
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+The local gates define the quality contract. See [TESTING.md](TESTING.md).
 
 ## Decisions
 
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+Architecture decisions are recorded as numbered ADRs in the repository when a feature needs I/O or a dependency.
