@@ -1,6 +1,8 @@
 ---
 name: i18n-extraction-audit
 description: "Audit i18n readiness: hardcoded UI strings, concatenation, manual plurals, fixed date/currency formats, missing or mismatched translation keys. Use when preparing an app for translation or before sending strings to translators."
+metadata:
+  version: "1.0.0"
 ---
 
 # i18n extraction audit (Lite)
@@ -15,6 +17,14 @@ source code with a POSIX sh and awk scanner. It needs no build and no network.
 - Before paying a translator for a batch of strings.
 
 Use it on your own code only. It reads files and never runs them.
+
+## When NOT to use
+
+- Translating the strings: the audit finds extraction problems; it does not translate.
+- Accessibility of the UI: use eaa-wcag-conformance-report.
+- Right-to-left layout and visual QA: check those in the running app; the scan is static.
+- Combined accessibility and localization launches: the a11y-i18n-pack router sequences both.
+- Store listing text limits: use mobile-store-release-gate.
 
 ## Agent flow
 
